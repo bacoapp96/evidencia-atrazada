@@ -197,17 +197,19 @@ public class consultarcliente extends javax.swing.JFrame {
         String Id_cliente = jTextField1.getText();
         String Nombre = jTextField2.getText();
         String Telefono = jTextField3.getText();
+        String Direccion = jTextField4.getText();
         
        
         try {
              Connection conn = DriverManager.getConnection(url, user, password);
             Statement stmt = conn.createStatement();
+             
             
             /*Consultar*/
-           stmt.execute("UPDATE Cliente SET  Nombre ='"+ Nombre +"', Telefono = '"+ Telefono +"' WHERE Id_cliente ="+ Id_cliente);
+           stmt.execute("UPDATE Cliente SET  Nombre ='"+ Nombre +"', Telefono = '"+ Telefono +"',Direccion = '"+ Direccion +"' WHERE Id_cliente ="+ Id_cliente);
             
 
-        System.out.println("Datos Actuaiizados");
+        System.out.println("Datos Actualizados");
         
         
         } catch (Exception e) {
